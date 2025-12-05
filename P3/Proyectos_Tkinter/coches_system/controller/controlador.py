@@ -2,13 +2,19 @@ from model import cochesBD
 from tkinter import messagebox
 from view import interfaz
 class Controladores():
+#PARTE DE COCHES
+
+    @staticmethod
+    def respuesta_sql(titulo,resultado):
+        if resultado:
+            messagebox.showinfo(message="La accion se ha realizado con exito",title=titulo)
+        else:
+            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+
     @staticmethod
     def insertar_coche(marca,color,modelo,velocidad,potencia,plazas):
         respuesta=cochesBD.Autos.insertar(marca,color,modelo,velocidad,potencia,plazas)
-        if respuesta:
-            messagebox.showinfo(message="La accion se ha realizado con exito",title="Agregar coche")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+        Controladores.respuesta_sql("Agregar coche",respuesta)
 
     @staticmethod
     def mostrar_coche():
@@ -21,87 +27,78 @@ class Controladores():
     @staticmethod
     def actualizar_coche(marca,color,modelo,velocidad,potencia,plazas,id):
         respuesta=cochesBD.Autos.actualizar(marca,color,modelo,velocidad,potencia,plazas,id)
-        if respuesta:
-            messagebox.showinfo(message=f"Se ha cambiado el coche de id: {id} con exito",title="Modificar coche")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+        Controladores.respuesta_sql("Modificar coche",respuesta)
     
     @staticmethod
     def eliminar_coche(id):
         respuesta=cochesBD.Autos.eliminar(id)
-        if respuesta:
-            messagebox.showinfo(message=f"Se ha eliminado el coche de id: {id} con exito",title="Eliminar coche")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+        Controladores.respuesta_sql("Eliminar coche",respuesta)
+
+#Parte de camiones
+    @staticmethod
+    def camion_insertar(marca,color,modelo,velocidad,potencia,plazas,eje,capacidad):
+        resultado=cochesBD.Camiones.insertar(marca,color,modelo,velocidad,potencia,plazas,eje,capacidad)
+        Controladores.respuesta_sql("Agregar camion",resultado)
 
     @staticmethod
-    def insertar_camioneta(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada):
-        respuesta=cochesBD.Camionetas.insertar(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada)
-        if respuesta:
-            messagebox.showinfo(message="La accion se ha realizado con exito",title="Agregar camioneta")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+    def camion_mostrar():
+        registro=cochesBD.Camiones.consultar()
+        return registro
 
     @staticmethod
-    def mostrar_camioneta():
-        registros=cochesBD.Camionetas.consultar()
-        if len(registros)>0:
-            return registros
-        else:
-            messagebox.showinfo(message="No existe ningun registro por el momento",title="No hay registros",icon="warning")
+    def camion_cambiar(marca,color,modelo,velocidad,potencia,plazas,eje,capacidad,id):
+        resultado=cochesBD.Camiones.actualizar(marca,color,modelo,velocidad,potencia,plazas,eje,capacidad,id)
+        Controladores.respuesta_sql("Modificar camion",resultado)
 
     @staticmethod
-    def actualizar_camioneta(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada,id):
-        respuesta=cochesBD.Camionetas.actualizar(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada,id)
-        if respuesta:
-            messagebox.showinfo(message=f"Se ha cambiado el coche de id: {id} con exito",title="Modificar coche")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
-    
+    def camion_eliminar(id):
+        resultado=cochesBD.Camiones.eliminar(id)
+        Controladores.respuesta_sql("Eliminar un camion", resultado)
+
+#Parte de camionetas
     @staticmethod
-    def eliminar_camioneta(id):
-        respuesta=cochesBD.Camionetas.eliminar(id)
-        if respuesta:
-            messagebox.showinfo(message=f"Se ha eliminado la camioneta de id: {id} con exito",title="Eliminar camioneta")
+    def camionetas_insertar(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada):
+        if cerrada=="Si":
+            cerrada=1
         else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+            cerrada=0
+        resultado=cochesBD.Camionetas.insertar(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada)
+        Controladores.respuesta_sql("Agregar camioneta", resultado)
 
     @staticmethod
-    def insertar_camion(marca,color,modelo,velocidad,potencia,plazas,eje,capacidadcarga):
-        respuesta=cochesBD.Camiones.insertar(marca,color,modelo,velocidad,potencia,plazas,eje,capacidadcarga)
-        if respuesta:
-            messagebox.showinfo(message="La accion se ha realizado con exito",title="Agregar camion")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+    def camionetas_mostrar():
+        registro=cochesBD.Camionetas.consultar()
+        return registro
 
     @staticmethod
-    def mostrar_camion():
-        registros=cochesBD.Camiones.consultar()
-        if len(registros)>0:
-            return registros
+    def camioneta_cambiar(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada,id):
+        if cerrada=="Si":
+            cerrada=1
         else:
-            messagebox.showinfo(message="No existe ningun registro por el momento",title="No hay registros",icon="warning")
+            cerrada=0
+        resultado=cochesBD.Camionetas.actualizar(marca,color,modelo,velocidad,potencia,plazas,traccion,cerrada,id)
+        Controladores.respuesta_sql("Modificar camioneta",resultado)
 
     @staticmethod
-    def actualizar_camion(marca,color,modelo,velocidad,potencia,plazas,eje,capacidadcarga,id):
-        respuesta=cochesBD.Camiones.actualizar(marca,color,modelo,velocidad,potencia,plazas,eje,capacidadcarga,id)
-        if respuesta:
-            messagebox.showinfo(message=f"Se ha cambiado el camion de id: {id} con exito",title="Modificar coche")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
-    
-    @staticmethod
-    def eliminar_camion(id):
-        respuesta=cochesBD.Camiones.eliminar(id)
-        if respuesta:
-            messagebox.showinfo(message=f"Se ha eliminado el camion de id: {id} con exito",title="Eliminar camion")
-        else:
-            messagebox.showinfo(message="No se ha podido realizar la accion",title="Ha ocurrido un error",icon="warning")
+    def camionetas_eliminar(id):
+        resultado=cochesBD.Camionetas.eliminar(id)
+        Controladores.respuesta_sql("Eliminar una camioneta", resultado)
+
+
+
+
+
+
 
 
     @staticmethod
     def buscarId_eliminar(ventana,opid,tipo):
-        registro=cochesBD.Autos.consultar()
+        if tipo=="coches":
+            registro=cochesBD.Camiones.consultar()
+        elif tipo=="camionetas":
+            registro=cochesBD.Camionetas.consultar()
+        elif tipo=="camiones":
+            registro=cochesBD.Camiones.consultar()
         for filas in registro:
             if filas[0]==opid:
                 if tipo=="coches":
@@ -118,7 +115,13 @@ class Controladores():
 
     @staticmethod
     def buscarId_modificar(ventana,opid,tipo):
-        registro=cochesBD.Autos.consultar()
+        if tipo=="coches":
+            registro=cochesBD.Camiones.consultar()
+        elif tipo=="camionetas":
+            registro=cochesBD.Camionetas.consultar()
+        elif tipo=="camiones":
+            registro=cochesBD.Camiones.consultar()
+        
         for filas in registro:
             if filas[0]==opid:
                 if tipo=="coches":
