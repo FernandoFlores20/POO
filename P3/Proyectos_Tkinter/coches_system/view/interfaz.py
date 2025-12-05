@@ -226,7 +226,7 @@ class InterfacesMenu():
         txtCapacidad=Entry(ventana)
         txtCapacidad.pack()
 
-        btnAgregar=Button(ventana,text="Agregar",command= lambda: "")
+        btnAgregar=Button(ventana,text="Agregar",command= lambda: controlador.Controladores.insertar_camion(txtMarca.get(),txtColor.get(),txtModelo.get(),txtVelocidad.get(),txtPotencia.get(),txtPlazas.get(),txtEje.get(),txtCapacidad.get()))
         btnAgregar.pack(pady=5)
         btnVolver=Button(ventana,text="Volver",command= lambda: InterfacesMenu.menu_acciones(ventana,tipo))
         btnVolver.pack(pady=5)
@@ -237,7 +237,7 @@ class InterfacesMenu():
         lblTitulo=Label(ventana,text=f"Mostrar {tipo}")
         lblTitulo.pack(pady=5)
         filas=""
-        registros=registros=[("1","Subaru","Azul","2020","160","400","4","6","2"),("2","Amg","Rojo","2021","250","400","2","10",4)]
+        registros=controlador.Controladores.mostrar_camion()
         if len(registros)>0:
             num_camion=1
             for fila in registros:
@@ -301,7 +301,7 @@ class InterfacesMenu():
         txtCapacidad=Entry(ventana)
         txtCapacidad.pack()
 
-        btnGuardar=Button(ventana,text="Guardar",command= lambda: "")
+        btnGuardar=Button(ventana,text="Guardar",command= lambda: controlador.Controladores.actualizar_camion(txtMarca.get(),txtColor.get(),txtModelo.get(),txtVelocidad.get(),txtPotencia.get(),txtPlazas.get(),txtEje.get(),txtCapacidad.get(),txtId.get()))
         btnGuardar.pack(pady=5)
         btnVolver=Button(ventana,text="Volver",command= lambda: InterfacesMenu.menu_acciones(ventana,tipo))
         btnVolver.pack(pady=5)
@@ -315,7 +315,7 @@ class InterfacesMenu():
         lblId.pack(pady=5)
         txtId=Entry(ventana)
         txtId.pack()
-        btnEliminar=Button(ventana,text="Eliminar",command= lambda: "")
+        btnEliminar=Button(ventana,text="Eliminar",command= lambda: controlador.Controladores.eliminar_camion(txtId.get()))
         btnEliminar.pack(pady=5)
         btnVolver=Button(ventana,text="Volver",command= lambda: InterfacesMenu.menu_acciones(ventana,tipo))
         btnVolver.pack(pady=5)
@@ -373,20 +373,18 @@ class InterfacesMenu():
             lbxCerrada.insert(END,i)
         lbxCerrada.pack()
 
-        btnAgregar=Button(ventana,text="Agregar",command= lambda: "")
+        btnAgregar=Button(ventana,text="Agregar",command= lambda: controlador.Controladores.insertar_camioneta(txtMarca.get(),txtColor.get(),txtModelo.get(),txtVelocidad.get(),txtPotencia.get(),txtPlazas.get(),lbxTraccion.get(ACTIVE),lbxCerrada.get(ACTIVE)))
         btnAgregar.pack(pady=5)
         btnVolver=Button(ventana,text="Volver",command= lambda: InterfacesMenu.menu_acciones(ventana,tipo))
         btnVolver.pack(pady=5)
 
     @staticmethod
     def camionetas_mostrar(ventana):
-
-        
         InterfacesMenu.borrarPantalla(ventana)
         lblTitulo=Label(ventana,text=f"Mostrar {tipo}")
         lblTitulo.pack(pady=5)
         filas=""
-        registros=""
+        registros=controlador.Controladores.mostrar_camioneta()
         if len(registros)>0:
             num_camion=1
             for fila in registros:
@@ -456,7 +454,7 @@ class InterfacesMenu():
             lbxCerrada.insert(END,i)
         lbxCerrada.pack()
 
-        btnGuardar=Button(ventana,text="Guardar",command= lambda: "")
+        btnGuardar=Button(ventana,text="Guardar",command= lambda: controlador.Controladores.actualizar_camioneta(txtMarca.get(),txtColor.get(),txtModelo.get(),txtVelocidad.get(),txtPotencia.get(),txtPlazas.get(),lbxTraccion.get(ACTIVE),lbxCerrada.get(ACTIVE),txtId.get()))
         btnGuardar.pack(pady=5)
         btnVolver=Button(ventana,text="Volver",command= lambda: InterfacesMenu.menu_acciones(ventana,tipo))
         btnVolver.pack(pady=5)
@@ -470,7 +468,7 @@ class InterfacesMenu():
         lblId.pack(pady=5)
         txtId=Entry(ventana)
         txtId.pack()
-        btnEliminar=Button(ventana,text="Eliminar",command= lambda: "")
+        btnEliminar=Button(ventana,text="Eliminar",command= lambda: controlador.Controladores.eliminar_camioneta(txtId.get()))
         btnEliminar.pack(pady=5)
         btnVolver=Button(ventana,text="Volver",command= lambda: InterfacesMenu.menu_acciones(ventana,tipo))
         btnVolver.pack(pady=5)
